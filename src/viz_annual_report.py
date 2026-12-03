@@ -45,7 +45,8 @@ AV2 = [
     ("Tamba",         "CVPR'25",    2025.0, 0.64,  False, "https://arxiv.org/abs/2503.10898 표 1 (앙상블 여부 미기재)"),
     ("FutureNet-LOF", "ICRA'25",    2025.2, 0.58,  True,  "https://arxiv.org/abs/2406.14422 표 1"),
 ]
-LEADER = ("leaderboard 1위 IMR (2026-11)", 0.5714)   # https://eval.ai/web/challenges/challenge-page/1719/leaderboard/4098 — brier-minFDE6 정렬 1위의 minADE6
+LEADER = ("leaderboard 1위 IMR (2026-12-03 확인)", 0.5714)   # https://eval.ai/web/challenges/challenge-page/1719/leaderboard/4098 — brier-minFDE6 정렬 1위의 minADE6 (11-10·12-03 조회 동일)
+TARGET = ("과제 2단계 목표 minADE6 0.75 m", 0.75)            # 작년(2025) 연차보고서 본문: 2단계 목표 minADE (k=6) 0.75 m
 
 
 # ── 그림 3: 모델 × 데이터셋 — 각 논문이 결과를 보고한 데이터셋 ──────────────
@@ -148,15 +149,17 @@ def fig_av2():
     ax.axhline(LEADER[1], color=MUTED, lw=1, ls="--", zorder=0)
     ax.text(2025.75, LEADER[1] - 0.004, f"{LEADER[0]} {LEADER[1]:.3f}", fontsize=8, color=MUTED,
             ha="right", va="top")
+    ax.axhline(TARGET[1], color=INK2, lw=1.2, ls="--", zorder=0)
+    ax.text(2022.55, TARGET[1] + 0.003, TARGET[0], fontsize=8, color=INK2, ha="left", va="bottom")
     ax.set_xlim(2022.5, 2025.8)
     ax.set_xticks([2023, 2024, 2025], ["2023", "2024", "2025"])
-    ax.set_ylim(0.55, 0.75)
+    ax.set_ylim(0.55, 0.775)
     ax.set_ylabel("AV2 test minADE6 [m]  (낮을수록 좋음)")
     ax.grid(axis="y", color=GRID, lw=0.6)
     ax.spines[["top", "right"]].set_visible(False)
     h1 = ax.scatter([], [], marker="o", color=BLUE, label="single model")
     h2 = ax.scatter([], [], marker="D", color=ORANGE, label="ensemble")
-    ax.legend(handles=[h1, h2], loc="upper right", frameon=False, fontsize=8.5)
+    ax.legend(handles=[h1, h2], loc="upper right", bbox_to_anchor=(1.0, 0.84), frameon=False, fontsize=8.5)
     fig.tight_layout()
     return fig
 
